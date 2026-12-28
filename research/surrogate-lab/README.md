@@ -8,6 +8,8 @@ It does not answer whether Anthropic's private detector accepts a text.
 
 Use [google-deepmind/synthid-text](https://github.com/google-deepmind/synthid-text) at a pinned commit. Its Apache-2.0 license permits a clear research workflow. Keep it in a separate environment so the user-facing Node tool stays small.
 
+For a dated reference experiment, pin [e674f6dbfebb5a08a117c4be83207ed598a80528](https://github.com/google-deepmind/synthid-text/commit/e674f6dbfebb5a08a117c4be83207ed598a80528), including its float32 sampling and scoring boundary checks. Record package versions and controls with the result. A selected revision is not a completed benchmark or a Claude detector.
+
 ## Suggested environment
 
 ```bash

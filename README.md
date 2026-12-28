@@ -113,9 +113,9 @@ That table is the quick version. [The complete method guide](METHODS.md) explain
 
 No. Anthropic now publishes a model-by-model table, so we do not have to guess.
 
-> **Status checked on 24 November 2026.** The [official table](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content) lists text watermarking on Anthropic's own services for Fable 5.2, 5.1 and 5; Mythos 5.2, 5.1 and 5; Opus 5.5, 5, 4.8, 4.7, 4.6, 4.5 and 3; Sonnet 5.5, 5, 4.6 and 4.5; and Haiku 5.5 and 4.5. Its cloud-partner column is marked for the same models except Opus 3, whose cell is blank. A blank cell is not a guarantee of unmarked output.
+> **Status checked on 28 December 2026.** The [official table](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content) lists text watermarking on Anthropic's own services for Fable 5.2, 5.1 and 5; Mythos 5.2, 5.1 and 5; Opus 5.6, 5.5, 5, 4.8, 4.7, 4.6, 4.5 and 3; Sonnet 5.6, 5.5, 5, 4.6 and 4.5; and Haiku 5.5 and 4.5. Its cloud-partner column is marked for the same models except Opus 3, whose cell is blank. A blank cell is not a guarantee of unmarked output.
 >
-> For Opus 4.6, Opus 4.5, Opus 3, Sonnet 4.6, Sonnet 4.5 and Haiku 4.5, Anthropic says non-default `temperature`, `top_p` or `top_k` can make text watermarking unreliable. That caveat does not guarantee removal or an unmarked response. The table also warns that rollout on Amazon Bedrock may take a few additional days for Opus 4.6, Opus 4.5, Sonnet 4.5 and Haiku 4.5; it gives no completion date. Check the current row for your model and platform before relying on it.
+> For Opus 4.6, Opus 4.5, Opus 3, Sonnet 4.6, Sonnet 4.5 and Haiku 4.5, Anthropic says non-default `temperature`, `top_p` or `top_k` can make text watermarking unreliable. That caveat does not guarantee removal or an unmarked response. Check the current row for your model and platform before relying on it.
 
 Read the [current Anthropic support table](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content). Treat the list above as a dated snapshot: a model update or rollout can change it.
 
@@ -156,13 +156,12 @@ The CLI makes no model call and never overwrites the source or draft. `prepare` 
 
 ---
 
-## Why the toolkit is smaller now
+## What the toolkit does
 
-You may have expected confidence targeting, an adaptive tournament and several rewrite chains. They were studied, built and then removed from the practical toolkit.
+The toolkit prepares structured prompts, restores exact values, checks one draft and compares several drafts without choosing a winner. It leaves writing to the model or person you choose and factual approval to you.
 
-The targeting proxy could not identify Claude's private signal positions and tended to reward unusual factual language. The tournament generated several drafts, but its feedback did not truly steer later generations. Calling either one “advanced” would have been theater.
+Local word scores cannot identify Claude's private signal positions. Generating more candidates does not make their meaning more reliable. The [complete method guide](METHODS.md) explains the contract, test and limit of each practical route. The [research protocol](research/experiment-protocol.md) is for experiments on public surrogates, not a required step in your rewrite.
 
-What remains is narrower and useful: structured prompt export, exact-value restoration, one-draft checks and multi-draft comparison with no automatic winner. The [complete method guide](METHODS.md) publishes the contract, tests and limit of every remaining tool. The [research protocol](research/experiment-protocol.md) remains available for real surrogate experiments, clearly separated from the public solution.
 
 ---
 

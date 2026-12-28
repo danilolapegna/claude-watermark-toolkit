@@ -94,7 +94,8 @@ Il percorso normale è `sorgente.txt -> prompt.txt -> writer -> bozza.txt -> che
 
 Punteggiatura, pulitori di caratteri invisibili e pochi sinonimi colpiscono il livello sbagliato. Una replica pubblica recente ha trovato il 100% dei campioni SynthID aperti ancora rilevabile dopo la pulizia Unicode. Retrotraduzione e riscritture ripetute possono aggiungere errori. Il codice pubblico di SynthID non possiede la chiave privata di Anthropic. Ricerche chiamate SIRA, B4 e TSAPA hanno informato i test, ma non sono azioni che chi legge dovrebbe eseguire.
 
-I prototipi di targeting e torneo sono stati eliminati perché i proxy locali non sapevano individuare il segnale privato di Claude e potevano incoraggiare modifiche proprio al linguaggio fattuale più raro. Anche il writer locale automatico è stato tolto dopo esecuzioni reali che restituivano JSON, copiavano troppo e rifiutavano schede valide. La ricerca resta pubblica in [meccanica probabile](research/probable-mechanics.md) e nel [resoconto di red-team](REDTEAM.md), separata dal prodotto.
+Targeting e confronto automatico dei candidati sono temi di ricerca, non percorsi pratici del toolkit. Un punteggio locale non individua il segnale privato di Claude e una selezione automatica non può approvare il significato. Le [note sulla meccanica](research/probable-mechanics.md) e la [valutazione di ricerca](REDTEAM.md) spiegano prove e limiti.
+
 
 ## La chiusura onesta
 

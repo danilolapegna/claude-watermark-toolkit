@@ -113,9 +113,9 @@ Questa è la versione rapida. [La guida completa ai metodi](METHODS.it.md) dice 
 
 No. Anthropic adesso pubblica una tabella modello per modello, quindi non serve più tirare a indovinare.
 
-> **Stato verificato il 24 novembre 2026.** La [tabella ufficiale](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content) indica il watermark testuale sui servizi Anthropic per Fable 5.2, 5.1 e 5; Mythos 5.2, 5.1 e 5; Opus 5.5, 5, 4.8, 4.7, 4.6, 4.5 e 3; Sonnet 5.5, 5, 4.6 e 4.5; Haiku 5.5 e 4.5. Nella colonna dei partner cloud compare la spunta per gli stessi modelli, tranne Opus 3: quella cella è vuota. Una cella vuota non garantisce un output senza watermark.
+> **Stato verificato il 28 dicembre 2026.** La [tabella ufficiale](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content) indica il watermark testuale sui servizi Anthropic per Fable 5.2, 5.1 e 5; Mythos 5.2, 5.1 e 5; Opus 5.6, 5.5, 5, 4.8, 4.7, 4.6, 4.5 e 3; Sonnet 5.6, 5.5, 5, 4.6 e 4.5; Haiku 5.5 e 4.5. Nella colonna dei partner cloud compare la spunta per gli stessi modelli, tranne Opus 3: quella cella è vuota. Una cella vuota non garantisce un output senza watermark.
 >
-> Per Opus 4.6, Opus 4.5, Opus 3, Sonnet 4.6, Sonnet 4.5 e Haiku 4.5, Anthropic avverte che impostare `temperature`, `top_p` o `top_k` a un valore diverso da quello predefinito può rendere inaffidabile la marcatura testuale. Non è una garanzia di rimozione o di risposta priva di traccia. La tabella segnala inoltre che su Amazon Bedrock il rollout può richiedere ancora qualche giorno per Opus 4.6, Opus 4.5, Sonnet 4.5 e Haiku 4.5, senza indicare una data finale. Controlla la riga corrente del tuo modello e della tua piattaforma prima di farci affidamento.
+> Per Opus 4.6, Opus 4.5, Opus 3, Sonnet 4.6, Sonnet 4.5 e Haiku 4.5, Anthropic avverte che impostare `temperature`, `top_p` o `top_k` a un valore diverso da quello predefinito può rendere inaffidabile la marcatura testuale. Non è una garanzia di rimozione o di risposta priva di traccia. Controlla la riga corrente del tuo modello e della tua piattaforma prima di farci affidamento.
 
 Qui trovi la [tabella aggiornata di Anthropic](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content). La lista sopra è una fotografia datata, non una promessa su ciò che succederà al prossimo rilascio.
 
@@ -156,13 +156,12 @@ La CLI non chiama nessun modello e non sovrascrive la fonte o la bozza. `prepare
 
 ---
 
-## Perché adesso il toolkit è più piccolo
+## Che cosa fa il toolkit
 
-Forse ti aspettavi targeting sulla confidenza, torneo adattivo e varie catene di riscrittura. Li abbiamo studiati, costruiti e poi tolti dal toolkit pratico.
+Il toolkit prepara prompt strutturati, ripristina i valori esatti, controlla una bozza e ne confronta più di una senza scegliere un vincitore. La scrittura resta al modello o alla persona che scegli; il controllo dei fatti resta a te.
 
-Il proxy di targeting non poteva identificare le posizioni private del segnale Claude e tendeva a premiare proprio il linguaggio fattuale più raro. Il torneo produceva più bozze, ma il suo feedback non guidava davvero le generazioni successive. Chiamare queste cose “avanzate” sarebbe stato teatro.
+Un punteggio locale sulle parole non individua le posizioni del segnale privato di Claude. Produrre più bozze non ne rende automaticamente affidabile il significato. [La guida completa ai metodi](METHODS.it.md) spiega contratto, prova e limite di ogni percorso pratico. Il [protocollo di ricerca](research/experiment-protocol.md) serve agli esperimenti su surrogati pubblici: non è un passaggio necessario per riscrivere il tuo testo.
 
-La parte utile rimasta è più stretta: esportazione del prompt strutturato, ripristino dei valori esatti, controllo di una bozza e confronto fra più bozze senza vincitore automatico. [La guida completa ai metodi](METHODS.it.md) pubblica contratto, test e limite di ogni strumento rimasto. Il [protocollo di ricerca](research/experiment-protocol.md) resta disponibile per esperimenti veri su surrogati, separato chiaramente dalla soluzione pubblica.
 
 ---
 

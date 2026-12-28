@@ -1,6 +1,6 @@
 # Literature and source map
 
-Last checked: 2026-11-03.
+Last checked: 2026-12-28.
 
 ## Primary product sources
 
@@ -27,6 +27,11 @@ Last checked: 2026-11-03.
 - [Reflip](https://github.com/nerln/reflip): local rewriting, fact-diff checks and an open-SynthID surrogate benchmark. Its browser route is the only 2026-11-03 candidate admitted as a bounded experiment because it is usable without an account and publishes its factual-drift cost.
 - [TextSeal](https://github.com/facebookresearch/TextSeal): Meta research toolkit for text watermarking and removal studies. Useful as an implementation reference, too heavy and research-oriented for the beginner route.
 - [MarkSec](https://arxiv.org/abs/2609.16681): capability-aware attack evaluation showing why rewriting remains a strong baseline and why quality-constrained comparisons matter. It does not provide a Claude detector result.
+
+## Production-audit methodology
+
+- [Watermark Claims Under Test](https://borowiecki.dev/pdf/2611.29018): a November 2026 preprint on auditing Claude without its key. It demonstrates why a probe can pass on a public reference and still be inconclusive on a deployed model. This is methodological evidence, not a public detector or a removal result.
+- [Official SynthID reference revision](https://github.com/google-deepmind/synthid-text/commit/e674f6dbfebb5a08a117c4be83207ed598a80528): the 12 December 2026 revision includes float32 boundary corrections in scoring and speculative sampling. Pin the implementation and environment when comparing research results.
 
 ## Accessibility and detector governance
 

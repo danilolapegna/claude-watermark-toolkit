@@ -6,6 +6,7 @@ const PATTERNS = [
   ["url", /https?:\/\/[^\s)\]}>,]+/giu],
   ["email", /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.[\p{L}]{2,}/giu],
   ["quote", /(?:“[^”\n]{3,240}”|"[^"\n]{3,240}")/gu],
+  ["literal-placeholder", /\[PV-\d{2,}\]/gu],
   ["date", /\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4})\b/gu],
   ["date", new RegExp(`\\b(?:\\d{1,2}\\s+(?:${MONTHS})\\s+\\d{4}|(?:${MONTHS})\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,)?\\s+\\d{4})\\b`, "giu")],
   ["number", /(?<![\p{L}\p{N}])(?:(?:€|\$|£)\s?\d+(?:[.,]\d+)*(?:\s?[kKmMbB])?|\d+(?:[.,]\d+)*(?:\s?(?:€|\$|£|%|[kKmMbB]))?)(?![\p{L}\p{N}])/gu],
@@ -60,18 +61,34 @@ export function missingInvariants(candidate, invariants) {
   return invariants.filter((item) => !haystack.includes(item.value));
 }
 
+export function protectedValueEntries(values = []) {
+  const reserved = new Set(values.flatMap(({ value }) =>
+    [...String(value).matchAll(/\[PV-(\d{2,})/gu)].map((match) => match[1])));
+  let next = 1;
+  return values.map((item) => {
+    let id;
+    do { id = String(next++).padStart(2, "0"); } while (reserved.has(id));
+    reserved.add(id);
+    return { ...item, placeholder: `[PV-${id}]` };
+  });
+}
+
 export function restoreProtectedPlaceholders(candidate, invariants) {
-  return invariants.reduce(
-    (text, item, index) => text.replaceAll(`[PV-${String(index + 1).padStart(2, "0")}]`, item.value),
-    String(candidate),
-  );
+  const originals = new Map(protectedValueEntries(invariants || []).map((item) =>
+    [item.placeholder, item.value]));
+  return String(candidate || "").replace(/\[PV-\d{2,}\]/gu,
+    (placeholder) => originals.get(placeholder) ?? placeholder);
 }
 
 export function maskProtectedValues(text, invariants) {
-  return invariants
-    .map((item, index) => ({ ...item, placeholder: `[PV-${String(index + 1).padStart(2, "0")}]` }))
-    .sort((a, b) => b.value.length - a.value.length)
-    .reduce((result, item) => result.replaceAll(item.value, item.placeholder), String(text));
+  const replacements = new Map(protectedValueEntries(invariants || []).map((item) =>
+    [item.value, item.placeholder]));
+  replacements.delete("");
+  if (!replacements.size) return String(text || "");
+  const alternatives = [...replacements.keys()].sort((a, b) => b.length - a.length)
+    .map((value) => value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&"));
+  return String(text || "").replace(new RegExp(alternatives.join("|"), "gu"),
+    (value) => replacements.get(value));
 }
 
 export function invariantSummary(invariants) {

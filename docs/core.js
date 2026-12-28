@@ -6,6 +6,7 @@
     ["url", /https?:\/\/[^\s)\]}>,]+/giu],
     ["email", /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.[\p{L}]{2,}/giu],
     ["quote", /(?:“[^”\n]{3,240}”|"[^"\n]{3,240}")/gu],
+    ["literal-placeholder", /\[PV-\d{2,}\]/gu],
     ["date", /\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4})\b/gu],
     ["date", new RegExp(`\\b(?:\\d{1,2}\\s+(?:${MONTHS})\\s+\\d{4}|(?:${MONTHS})\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,)?\\s+\\d{4})\\b`, "giu")],
     ["number", /(?<![\p{L}\p{N}])(?:(?:€|\$|£)\s?\d+(?:[.,]\d+)*(?:\s?[kKmMbB])?|\d+(?:[.,]\d+)*(?:\s?(?:€|\$|£|%|[kKmMbB]))?)(?![\p{L}\p{N}])/gu],
@@ -165,18 +166,34 @@
     return (protectedValues || []).filter((item) => !haystack.includes(item.value));
   }
 
-  function maskProtectedValues(source, protectedValues) {
-    return (protectedValues || [])
-      .map((item, index) => ({ ...item, placeholder: `[PV-${String(index + 1).padStart(2, "0")}]` }))
-      .sort((a, b) => b.value.length - a.value.length)
-      .reduce((text, item) => text.replaceAll(item.value, item.placeholder), String(source || ""));
+  function protectedValueEntries(values = []) {
+    const reserved = new Set(values.flatMap(({ value }) =>
+      [...String(value).matchAll(/\[PV-(\d{2,})/gu)].map((match) => match[1])));
+    let next = 1;
+    return values.map((item) => {
+      let id;
+      do { id = String(next++).padStart(2, "0"); } while (reserved.has(id));
+      reserved.add(id);
+      return { ...item, placeholder: `[PV-${id}]` };
+    });
   }
 
   function restoreProtectedPlaceholders(candidate, protectedValues) {
-    return (protectedValues || []).reduce(
-      (text, item, index) => text.replaceAll(`[PV-${String(index + 1).padStart(2, "0")}]`, item.value),
-      String(candidate || ""),
-    );
+    const originals = new Map(protectedValueEntries(protectedValues || []).map((item) =>
+      [item.placeholder, item.value]));
+    return String(candidate || "").replace(/\[PV-\d{2,}\]/gu,
+      (placeholder) => originals.get(placeholder) ?? placeholder);
+  }
+
+  function maskProtectedValues(source, protectedValues) {
+    const replacements = new Map(protectedValueEntries(protectedValues || []).map((item) =>
+      [item.value, item.placeholder]));
+    replacements.delete("");
+    if (!replacements.size) return String(source || "");
+    const alternatives = [...replacements.keys()].sort((a, b) => b.length - a.length)
+      .map((value) => value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&"));
+    return String(source || "").replace(new RegExp(alternatives.join("|"), "gu"),
+      (value) => replacements.get(value));
   }
 
   function ngramSet(tokens, size) {
@@ -307,7 +324,7 @@
       [copy.labels.audience, masked(brief.audience)],
       [copy.labels.voice, masked(brief.voice)],
       [copy.labels.constraints, masked(brief.constraints)],
-      [copy.labels.protected, protectedValues.map((item, index) => `[PV-${String(index + 1).padStart(2, "0")}] [${item.type}]`).join("\n")],
+      [copy.labels.protected, protectedValueEntries(protectedValues).map((item) => `${item.placeholder} [${item.type}]`).join("\n")],
     ];
 
     for (const [label, value] of sections) {
@@ -320,7 +337,7 @@
 
   function buildPrecisionRewritePrompt(source, protectedValues, language) {
     const copy = PRECISION_COPY[language] || PRECISION_COPY.en;
-    const protectedText = (protectedValues || []).map((item, index) => `[PV-${String(index + 1).padStart(2, "0")}] [${item.type}]`).join("\n") || copy.none;
+    const protectedText = protectedValueEntries(protectedValues || []).map((item) => `${item.placeholder} [${item.type}]`).join("\n") || copy.none;
     const maskedSource = maskProtectedValues(source, protectedValues);
     const lines = [
       copy.title,

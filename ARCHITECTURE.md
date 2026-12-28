@@ -1,6 +1,6 @@
 # Architecture
 
-Living reference for the current public product. A removed experiment does not remain here as an active organ.
+Living reference for the current public product and its component contracts.
 
 ## Product boundary
 
@@ -50,9 +50,9 @@ The external writing step is intentionally outside the runtime. Rewrite Room and
 
 The primary prompt sees a locally masked source because it is the simplest serious route and has a real paired benchmark. The advanced route has two contexts: a research context sees the source and produces a checked brief; a genuinely separate writing context receives only that brief. Two messages in one conversation do not satisfy this contract.
 
-## Why there is no automatic writer
+## Reader-controlled writing
 
-Provider adapters and a candidate batch were implemented and tested with a local gpt-oss 20B model. The trials exposed research-prompt constraints inside the brief, JSON returned instead of prose, close copying and a false `BRIEF_ERROR` on a valid reviewed brief. The extra setup did not beat the admitted primary route reliably, so the runtime model calls were removed.
+The reader chooses the writer and its privacy and cost conditions. The toolkit prepares the prompt and evaluates the returned draft. Separating those jobs keeps model access outside the runtime and preserves human responsibility for meaning and voice.
 
 ## Single sources of truth
 

@@ -1,4 +1,4 @@
-import { invariantSummary, maskProtectedValues } from "./invariants.js";
+import { invariantSummary, maskProtectedValues, protectedValueEntries } from "./invariants.js";
 
 const LABELS = {
   en: {
@@ -38,7 +38,7 @@ export function createManualBrief(rewriteCase) {
 
 export function buildPrecisionRewritePrompt(rewriteCase) {
   const italian = rewriteCase.language === "it";
-  const values = rewriteCase.invariants.map(({ type }, index) => `[PV-${String(index + 1).padStart(2, "0")}] [${type}]`).join("\n") || (italian ? "Nessuno rilevato" : "None detected");
+  const values = protectedValueEntries(rewriteCase.invariants).map(({ type, placeholder }) => `${placeholder} [${type}]`).join("\n") || (italian ? "Nessuno rilevato" : "None detected");
   const maskedSource = maskProtectedValues(rewriteCase.source, rewriteCase.invariants);
 
   if (italian) {
@@ -117,7 +117,7 @@ ${maskedSource}
 export function buildResearchPrompt(rewriteCase, { placeholderMode = false } = {}) {
   const languageName = rewriteCase.language === "it" ? "Italian" : "English";
   const values = placeholderMode
-    ? rewriteCase.invariants.map(({ type }, index) => ({ type, value: `[PV-${String(index + 1).padStart(2, "0")}]` }))
+    ? protectedValueEntries(rewriteCase.invariants).map(({ type, placeholder }) => ({ type, value: placeholder }))
     : protectedList(rewriteCase.invariants);
   const source = placeholderMode ? maskProtectedValues(rewriteCase.source, rewriteCase.invariants) : rewriteCase.source;
 

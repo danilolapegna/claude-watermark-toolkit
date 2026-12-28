@@ -94,7 +94,8 @@ Its normal loop is `source.txt -> prompt.txt -> writer -> draft.txt -> check`. T
 
 Punctuation changes, invisible-character cleaners and a few synonyms target the wrong layer. A current public replication found Unicode cleanup still detected in every tested open-SynthID sample. Backtranslation and repeated rewriting can add factual drift. Public SynthID code does not possess Anthropic's private key. Research attacks called SIRA, B4 and TSAPA informed testing, but they are not actions a reader should perform here.
 
-The targeting and tournament prototypes were removed because their local proxies could not identify Claude's private signal and could encourage changes to rare factual language. The automatic local writer was removed after real runs returned JSON, copied too closely and rejected valid briefs. That research remains public in [probable mechanics](research/probable-mechanics.md) and [the red-team report](REDTEAM.md), clearly separated from the product.
+Targeting and candidate tournaments are research topics, not practical routes in this toolkit. A local score cannot identify Claude's private signal, and automatic draft selection cannot approve meaning. The [mechanism notes](research/probable-mechanics.md) and [research evaluation](REDTEAM.md) explain the evidence and its limits.
+
 
 ## The honest finish
 
