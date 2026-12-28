@@ -17,7 +17,7 @@ test("Claude coverage stays dated, machine-readable and linked to the official t
     text("../research/probable-mechanics.md"),
   ]);
 
-  assert.equal(coverage.checked, "2026-11-24");
+  assert.equal(coverage.checked, "2026-12-28");
   assert.equal("rolloutTarget" in coverage, false);
   assert.equal(coverage.detector.access, "private-preview");
   assert.equal(coverage.detector.generallyPublic, false);
@@ -28,6 +28,7 @@ test("Claude coverage stays dated, machine-readable and linked to the official t
   "Claude Mythos 5.2",
   "Claude Mythos 5.1",
   "Claude Mythos 5",
+  "Claude Opus 5.6",
   "Claude Opus 5.5",
   "Claude Opus 5",
   "Claude Opus 4.8",
@@ -35,6 +36,7 @@ test("Claude coverage stays dated, machine-readable and linked to the official t
   "Claude Opus 4.6",
   "Claude Opus 4.5",
   "Claude Opus 3",
+  "Claude Sonnet 5.6",
   "Claude Sonnet 5.5",
   "Claude Sonnet 5",
   "Claude Sonnet 4.6",
@@ -54,12 +56,8 @@ test("Claude coverage stays dated, machine-readable and linked to the official t
   "Claude Sonnet 4.5",
   "Claude Haiku 4.5"
 ]);
-  assert.deepEqual(coverage.bedrockRolloutCaveat.models, [
-  "Claude Opus 4.6",
-  "Claude Opus 4.5",
-  "Claude Sonnet 4.5",
-  "Claude Haiku 4.5"
-]);
+  assert.deepEqual(coverage.bedrockRolloutCaveat.models, []);
+  assert.ok(coverage.coverageByModel.every(row => row.bedrockRolloutCaveat === false));
 
   for (const surface of surfaces) {
     assert.doesNotMatch(surface, /no public model-by-model (?:inventory|table)|has not published (?:a )?(?:complete )?model-by-model/iu);
@@ -210,18 +208,18 @@ test("public instructions close every normal-path handoff", async () => {
   assert.doesNotMatch(italianStart, /prompt\.json|candidato\.txt/u);
 });
 
-test("removed research prototypes stay research, not implied reader instructions", async () => {
+test("research topics stay outside the practical workflow without a correction log", async () => {
   const mechanics = await text("../research/probable-mechanics.md");
   const status = await text("../STATUS.md");
   const italianMethods = await text("../METHODS.it.md");
   const englishMethods = await text("../METHODS.md");
 
   assert.match(mechanics, /You do not need to run either method/iu);
-  assert.match(mechanics, /targets.*removed/isu);
-  assert.match(mechanics, /automatic generation paths were removed/iu);
+  assert.match(mechanics, /There is no `targets` command/iu);
+  assert.match(mechanics, /There are no automatic generation paths/iu);
   assert.match(status, /adaptive tournament/iu);
-  assert.match(italianMethods, /prototipi di targeting e torneo sono stati eliminati/iu);
-  assert.match(englishMethods, /targeting and tournament prototypes were removed/iu);
+  assert.match(italianMethods, /temi di ricerca, non percorsi pratici/iu);
+  assert.match(englishMethods, /research topics, not practical routes/iu);
   assert.doesNotMatch(mechanics, /project offers two targeting modes/iu);
   assert.doesNotMatch(mechanics, /remaining local batch/iu);
 });

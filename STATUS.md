@@ -1,8 +1,8 @@
 # Project status
 
-Last checked: 2026-11-24.
+Last checked: 2026-12-28.
 
-## Stable in version 1.0
+## Current capabilities
 
 - Local protected-value inventory for URLs, email addresses, common English and Italian dates, numbers, currencies, quotations, acronyms and user-supplied values.
 - Character-for-character protected-value checks with nested-fragment suppression.
@@ -31,14 +31,9 @@ The automated suite covers:
 
 The suite proves pipeline behavior and failure handling. It does not prove that an arbitrary model writes good prose.
 
-## Deliberately removed after red-team review
+## Product boundary
 
-- Transparent lexical targeting and the `targets` command. The proxy could prioritize rare facts without identifying Claude's private watermark positions.
-- External token-surprisal targeting. A separate model's probability distribution is not Anthropic's keyed distribution.
-- The adaptive tournament. It generated variations, but its feedback did not genuinely guide the next generation.
-- Automatic candidate recommendations. Surface metrics cannot choose the author's voice or approve semantic fidelity.
-- Independent rewrite chains as a separate route. If several drafts are useful, they should start independently from the same human-checked brief, never from one another.
-- Automated local candidate batches. Real gpt-oss 20B trials returned structured data instead of prose, copied brief language too closely or stopped on a valid reviewed brief. The setup did not earn its cost over the primary prompt.
+The toolkit makes no automatic model calls and runs no targeting or adaptive tournament. Local rarity or confidence scores cannot identify Claude's private watermark positions. Surface metrics cannot approve meaning or choose the author's voice. Several drafts should start independently from one checked brief, rather than from each other.
 
 ## Research-only
 
@@ -48,7 +43,7 @@ The suite proves pipeline behavior and failure handling. It does not prove that 
 
 Research-only means the setup can test a mechanism or a hypothesis. It does not turn the result into a claim about Claude.
 
-The 2026-11-03 solution review also tested current external candidates. Reflip earned a bounded experimental link because it provides an actual on-device automatic rewrite and publishes reproducible measurements. It was not imported into the toolkit, made the default or presented as a Claude checker. Other inspected engines remained research-only because their setup, keys, GPU needs or product surface did not beat the simpler routes for an ordinary reader.
+Reflip is a bounded third-party experiment for an on-device first draft. Its open-surrogate measurements do not certify Claude output, and its small models can change facts. It is not a dependency, the default writer or a Claude checker.
 
 ## Available only outside this public toolkit
 
@@ -64,4 +59,4 @@ The 2026-11-03 solution review also tested current external candidates. Reflip e
 - A hosted text-processing service. Rewrite Room has no backend and never receives user text.
 - Automatic provider calls from the CLI.
 
-Follow [EXECUTION-PLAN.md](EXECUTION-PLAN.md) for release receipts and the recurring verification schedule.
+Follow [EXECUTION-PLAN.md](EXECUTION-PLAN.md) for the current workflow and release checks.

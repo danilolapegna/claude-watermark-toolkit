@@ -2,7 +2,7 @@
 
 If you only want to rebuild a text, you do not need this page. Open [Rewrite Room](https://danilolapegna.github.io/claude-watermark-toolkit/) or use the [method guide](../METHODS.md).
 
-This is the research layer. It explains the public mechanics, the attack ideas we studied and, just as importantly, why several clever-looking prototypes were removed from the practical toolkit.
+This is the research layer. It explains public mechanics, experimental attack ideas and the evidence needed before a method can be useful outside a laboratory.
 
 ## What Anthropic has confirmed
 
@@ -34,12 +34,12 @@ SIRA studies high self-information tokens. In ordinary language, these are choic
 
 Watermark Smoothing Attacks studies a related idea: use a reference model to find lower-confidence positions, then resample selected areas instead of paraphrasing everything. [Source: EMNLP Findings 2025](https://aclanthology.org/2025.findings-emnlp.264/).
 
-The tempting product idea was a targeting tool that told the reader which words to change. We built and tested one. It failed the practical-value gate for two reasons:
+A targeting tool would need evidence that its scores identify the relevant watermark positions. Two limits prevent a local word score from providing that evidence here:
 
-- a local model's probability distribution is not Claude's keyed detector;
-- rare or surprising words are often names, evidence or technical terms that matter most.
+- A local model's probability distribution is not Claude's keyed detector.
+- Rare or surprising words are often names, evidence or technical terms that matter most.
 
-Protected-value filtering reduced the damage but did not solve the missing-detector problem. The `targets` command and token-surprisal script were removed. Keeping them as “advanced methods” would have transferred an unverified research proxy to a reader who had no sensible action to take.
+Protected-value filtering cannot supply the missing detector. There is no `targets` command or token-surprisal route in the public workflow.
 
 ## What B4 and TSAPA were trying to do
 
@@ -47,9 +47,7 @@ B4 frames black-box watermark scrubbing as constrained optimization. TSAPA uses 
 
 The useful lesson is not “run a genetic algorithm because it sounds advanced”. It is to reject factual failures first and keep quality objectives separate instead of hiding them inside one score.
 
-The toolkit's first tournament generated several drafts, but its feedback did not genuinely steer the next generation. The source-separated writer could not see the source-overlap evidence used by the selector. A later honest batch also failed on a real local model: it sometimes returned JSON instead of prose, copied the brief too closely or rejected a valid checked brief.
-
-Both automatic generation paths were removed. The remaining `compare` command shows the same mechanical evidence for drafts you obtained elsewhere and leaves the choice to a person.
+An adaptive candidate search needs feedback that can actually guide its next draft. Source-overlap measurements alone do not provide that guidance to a source-separated writer, and mechanical scores do not approve semantic fidelity. There are no automatic generation paths in this toolkit. The `compare` command shows evidence for drafts obtained elsewhere and leaves the choice to a person.
 
 ## Why rewrite chains are not a public route
 
@@ -63,7 +61,7 @@ An attack can reduce a detector score by damaging the text. A quality-aware stud
 
 MarkSec reaches the same practical warning from a broader capability-aware evaluation: general rewriting remains a strong baseline once attack capability and output quality are compared fairly. A large raw score change is not enough if the result is worse writing or the attacker had more information than a normal user. [Source: MarkSec](https://arxiv.org/abs/2609.16681).
 
-This is the release rule that survived the research:
+These are the criteria for a practical route:
 
 1. Protect exact facts first.
 2. Separate source reading from drafting when stronger wording separation matters.

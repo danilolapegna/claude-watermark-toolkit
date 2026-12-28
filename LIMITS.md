@@ -38,18 +38,16 @@ Contract tests verify that the public prompts define inert-data boundaries, a st
 
 Those tests inspect the instructions. They cannot force an arbitrary third-party model or agent to obey. If a runtime cannot isolate the drafting context, stop after the brief and move it manually into a new context.
 
-## Why targeting and the tournament were removed
+## Limits of targeting and repeated drafts
 
-Published watermark attacks make token confidence, self-information and multi-objective search worth researching. That does not make every related implementation useful against Claude.
+A local model's probabilities and unusual-word scores are not Anthropic's keyed distribution. They can draw attention to names and technical facts that should stay exact. More drafts provide alternatives, but a surface score cannot tell whether an alternative preserves meaning.
 
-The toolkit's lexical target score measured unusual words, not Anthropic's sampling confidence or keyed greenlist. It could point straight at names and technical facts. The optional local-model score came from the wrong probability distribution. Both were scientifically interesting and practically misleading.
-
-The tournament produced candidates under different instructions, but its numerical feedback referred to source overlap that the source-separated writer could not see. It was a batch wearing an adaptive label. A later honest-batch design also failed the practical-value gate on a real local model, so the automatic batch was removed too.
+If several drafts help, start each from the same checked brief. Rewriting one draft into another adds opportunities to lose a fact or a qualification. Use human review to choose among the results.
 
 ## Why no guarantee appears here
 
 Anthropic now publishes a current model-by-model table and offers its detection API in private preview to eligible organizations. This public toolkit has no access to that preview. The detector key, thresholds, error rates and detailed deployed configuration remain undisclosed, and both coverage and implementation can change.
 
-The table tells you which model and platform rows Anthropic currently marks. The snapshot also preserves the rollout notes and the six-model caveat about non-default sampling settings; neither a caveat nor a blank partner cell proves that a passage is unmarked. It does not certify that one particular passage carries enough signal to detect: Anthropic says marking can be sparse in factual text, code and light proofreading, and short text may not provide enough evidence. Public SynthID experiments can challenge an algorithmic idea. They still cannot certify a Claude result.
+The table tells you which model and platform rows Anthropic currently marks. The snapshot also preserves the six-model caveat about non-default sampling settings; neither that caveat nor a blank partner cell proves that a passage is unmarked. It does not certify that one particular passage carries enough signal to detect: Anthropic says marking can be sparse in factual text, code and light proofreading, and short text may not provide enough evidence. Public SynthID experiments can challenge an algorithmic idea. They still cannot certify a Claude result.
 
 The strongest responsible statement is narrower: a genuinely independent reconstruction replaces much more of the original sampling path than cosmetic editing, while explicit fact checks reduce the risk of changing the substance.

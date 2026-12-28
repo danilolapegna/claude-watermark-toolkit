@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-24",
+  "checked": "2026-12-28",
   "source": "https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content",
   "detector": {
     "access": "private-preview",
@@ -15,6 +15,7 @@
     "Claude Mythos 5.2",
     "Claude Mythos 5.1",
     "Claude Mythos 5",
+    "Claude Opus 5.6",
     "Claude Opus 5.5",
     "Claude Opus 5",
     "Claude Opus 4.8",
@@ -22,6 +23,7 @@
     "Claude Opus 4.6",
     "Claude Opus 4.5",
     "Claude Opus 3",
+    "Claude Sonnet 5.6",
     "Claude Sonnet 5.5",
     "Claude Sonnet 5",
     "Claude Sonnet 4.6",
@@ -75,6 +77,13 @@
       "bedrockRolloutCaveat": false
     },
     {
+      "model": "Claude Opus 5.6",
+      "firstPartyTextWatermark": true,
+      "cloudPartnerTextWatermark": true,
+      "nonDefaultSamplingCaveat": false,
+      "bedrockRolloutCaveat": false
+    },
+    {
       "model": "Claude Opus 5.5",
       "firstPartyTextWatermark": true,
       "cloudPartnerTextWatermark": true,
@@ -107,20 +116,27 @@
       "firstPartyTextWatermark": true,
       "cloudPartnerTextWatermark": true,
       "nonDefaultSamplingCaveat": true,
-      "bedrockRolloutCaveat": true
+      "bedrockRolloutCaveat": false
     },
     {
       "model": "Claude Opus 4.5",
       "firstPartyTextWatermark": true,
       "cloudPartnerTextWatermark": true,
       "nonDefaultSamplingCaveat": true,
-      "bedrockRolloutCaveat": true
+      "bedrockRolloutCaveat": false
     },
     {
       "model": "Claude Opus 3",
       "firstPartyTextWatermark": true,
       "cloudPartnerTextWatermark": null,
       "nonDefaultSamplingCaveat": true,
+      "bedrockRolloutCaveat": false
+    },
+    {
+      "model": "Claude Sonnet 5.6",
+      "firstPartyTextWatermark": true,
+      "cloudPartnerTextWatermark": true,
+      "nonDefaultSamplingCaveat": false,
       "bedrockRolloutCaveat": false
     },
     {
@@ -149,7 +165,7 @@
       "firstPartyTextWatermark": true,
       "cloudPartnerTextWatermark": true,
       "nonDefaultSamplingCaveat": true,
-      "bedrockRolloutCaveat": true
+      "bedrockRolloutCaveat": false
     },
     {
       "model": "Claude Haiku 5.5",
@@ -163,7 +179,7 @@
       "firstPartyTextWatermark": true,
       "cloudPartnerTextWatermark": true,
       "nonDefaultSamplingCaveat": true,
-      "bedrockRolloutCaveat": true
+      "bedrockRolloutCaveat": false
     }
   ],
   "samplingCaveat": {
@@ -183,12 +199,7 @@
     "statement": "Outputs may not reliably carry the text watermark when any of these parameters is set to a non-default value. This is not a guarantee of an unmarked output."
   },
   "bedrockRolloutCaveat": {
-    "models": [
-      "Claude Opus 4.6",
-      "Claude Opus 4.5",
-      "Claude Sonnet 4.5",
-      "Claude Haiku 4.5"
-    ],
-    "statement": "Rollout on Amazon Bedrock may take a few additional days; no completion date is provided."
+    "models": [],
+    "statement": "No separate Bedrock rollout caveat appears in the source checked on 2026-12-28. The table does not establish a rollout completion date or detectability of individual outputs."
   }
 }

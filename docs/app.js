@@ -396,7 +396,6 @@
     }
     const candidate = core.restoreProtectedPlaceholders(rawCandidate, state.protectedValues);
     if (candidate !== rawCandidate) {
-      elements.candidate.value = candidate;
       toast(currentCopy().valuesRestored);
     }
     state.finalizedCandidate = candidate;

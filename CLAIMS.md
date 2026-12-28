@@ -1,6 +1,6 @@
 # Claim ledger
 
-Last checked: 2026-11-24.
+Last checked: 2026-12-28.
 
 This file separates four kinds of statement:
 
@@ -14,9 +14,9 @@ This file separates four kinds of statement:
 | Claim | Status | Evidence | What we say |
 |---|---|---|---|
 | Anthropic announced a SynthID Text variant for Claude on 14 August 2026 | OFFICIAL | [Anthropic announcement](https://www.anthropic.com/news/claude-text-watermark) | Historical announcement date, not a universal coverage date |
-| All 19 model rows are marked for text on Anthropic services | OFFICIAL, DATED | [Anthropic support table](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content) | Snapshot checked 2026-11-24; partner and sampling exceptions are recorded in claude-coverage.json |
-| Opus 3 has a blank cloud-partner cell; four models carry a Bedrock rollout caveat; six carry a non-default sampling caveat | OFFICIAL, DATED | [Anthropic support table](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content) | A blank cell or caveat does not establish an unmarked output |
-| The current support page gives a future completion date for the remaining rollout | NOT PRESENT IN CURRENT SOURCE | [Anthropic support table](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content) | Do not repeat an older target as current guidance |
+| All 21 model rows are marked for text on Anthropic services | OFFICIAL, DATED | [Anthropic support table](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content) | Snapshot checked 2026-12-28; partner and sampling exceptions are recorded in claude-coverage.json |
+| Opus 3 has a blank cloud-partner cell; six models carry a non-default sampling caveat | OFFICIAL, DATED | [Anthropic support table](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content) | A blank cell or caveat does not establish an unmarked output |
+| The current support page lists a separate Bedrock rollout caveat | NOT PRESENT IN CURRENT SOURCE | [Anthropic support table](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content) | Use the current model/platform cells; absence of a caveat does not establish a completion date |
 | Every Claude output has been watermarked since 14 August 2026 | UNSUPPORTED UNIVERSAL CLAIM | Current model rows do not establish historical coverage or detectability of every passage; the source states platform, sampling and content limitations | Never state as fact |
 
 ## Detector access
@@ -52,7 +52,7 @@ This file separates four kinds of statement:
 | SIRA reported near-total removal across seven studied watermark schemes | OFFICIAL result reported by its authors | [SIRA paper](https://arxiv.org/abs/2505.05190) | Does not prove success against Claude |
 | Evolutionary multi-objective attacks can preserve quality while reducing detection across studied schemes | OFFICIAL result reported by its authors | [TSAPA](https://aclanthology.org/2026.findings-acl.459/) | Does not prove success against Claude |
 | Selective resampling of lower-confidence positions can outperform broad paraphrasing across studied schemes | OFFICIAL result reported by its authors | [Watermark Smoothing Attacks](https://aclanthology.org/2025.findings-emnlp.264/) | Does not establish which Claude positions carry signal |
-| Strict black-box scrubbing can be treated as constrained optimization with fidelity checks | OFFICIAL method reported by its authors | [B4](https://aclanthology.org/2025.naacl-long.460/) | Research reference only; the pseudo-adaptive public tournament was removed |
+| Strict black-box scrubbing can be treated as constrained optimization with fidelity checks | OFFICIAL method reported by its authors | [B4](https://aclanthology.org/2025.naacl-long.460/) | Research reference only; no automated candidate tournament in the public workflow |
 | Repeated independent rewriting can outperform one pass in studied diffusion language-model watermarks | OFFICIAL result reported by its authors | [Chainwash](https://arxiv.org/abs/2605.05503) | Narrower model family; not a separate public route |
 | Any paraphrase that beats a detector remains good writing | CONTRADICTED | [Quality-aware random-walk evaluation](https://aclanthology.org/2025.acl-long.1436/) | Human quality review remains necessary |
 
