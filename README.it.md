@@ -38,7 +38,7 @@ Questa guida serve per testi nei quali idee, giudizio e responsabilità finale s
 </p>
 
 <p align="center">
-  <a href="https://danilolapegna.com/guides/guida-watermark-testi-claude?utm_source=github&utm_medium=opensource&utm_campaign=claude-watermark-guide">Leggi la guida sul sito</a>
+  <a href="https://delightfulailabs.com/guides/guida-watermark-testi-claude.html?utm_source=github&utm_medium=opensource&utm_campaign=claude-watermark-guide">Leggi la guida sul sito</a>
   ·
   <a href="METHODS.it.md">Confronta tutti i metodi</a>
   ·
@@ -187,4 +187,4 @@ La provenienza delle immagini può rispondere a una domanda utile quando un'imma
 
 Leggi [i limiti reali](LIMITS.md), [il funzionamento probabile](research/probable-mechanics.md) e [lo stato dell'implementazione](STATUS.md).
 
-Licenza MIT. Progetto di [Danilo Lapegna](https://danilolapegna.com/?utm_source=github&utm_medium=opensource&utm_campaign=claude-watermark-guide).
+Licenza MIT. Progetto di [Danilo Lapegna](https://delightfulailabs.com/?utm_source=github&utm_medium=opensource&utm_campaign=claude-watermark-guide).

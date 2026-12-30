@@ -38,7 +38,7 @@ This is for text whose ideas, judgment and final responsibility are yours. Chang
 </p>
 
 <p align="center">
-  <a href="https://danilolapegna.com/guides/claude-text-watermark-guide?utm_source=github&utm_medium=opensource&utm_campaign=claude-watermark-guide">Read the web guide</a>
+  <a href="https://delightfulailabs.com/guides/claude-text-watermark-guide.html?utm_source=github&utm_medium=opensource&utm_campaign=claude-watermark-guide">Read the web guide</a>
   ·
   <a href="METHODS.md">Compare every method</a>
   ·
@@ -187,4 +187,4 @@ Image provenance can answer a useful question when a synthetic image may be mist
 
 Read [the honest limits](LIMITS.md), [probable mechanics](research/probable-mechanics.md) and [current implementation status](STATUS.md).
 
-MIT licensed. Built and maintained by [Danilo Lapegna](https://danilolapegna.com/?utm_source=github&utm_medium=opensource&utm_campaign=claude-watermark-guide).
+MIT licensed. Built and maintained by [Danilo Lapegna](https://delightfulailabs.com/?utm_source=github&utm_medium=opensource&utm_campaign=claude-watermark-guide).
